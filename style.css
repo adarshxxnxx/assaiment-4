@@ -1,0 +1,303 @@
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@700&family=Outfit:wght@800;900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+#main {
+  display: grid;
+  grid-template-columns: 40px 3fr 2fr 2fr 2fr;
+  grid-template-rows: 2fr 3fr 2fr;
+  background-color: rgb(216, 224, 231);
+  grid-template-areas:
+    "nav aboutme portfolio portfolio portfolio"
+    "nav aboutme vid-card  vid-card  card-1"
+    "nav aboutme card-2    card-3   card-3";
+  height: 100%;
+  width: 100%;
+  gap: 10px;
+}
+#navbar {
+  grid-area: nav;
+  display: flex;
+  writing-mode: vertical-lr;
+  transform: rotate(-180deg);
+  gap: 20px;
+  align-items: center;
+  justify-content: start;
+  padding-top: 2rem;
+}
+#navbar a {
+  font-size: 20px;
+  text-decoration: none;
+  color: black;
+  font-family: sans-serif;
+  font-weight: 400;
+}
+
+#aboutme-card {
+  /* background-color: aquamarine; */
+  grid-area: aboutme;
+  position: relative;
+  padding: 30px 5px 0px 5px;
+  height: 100%;
+  width: 100%;
+}
+#title {
+  position: absolute;
+  text-transform: capitalize;
+  font-size: 25px;
+  display: inline-flex;
+  align-items: center;
+  font-family: sans-serif;
+  gap: 5px;
+}
+
+.card {
+  background-color: #7c82e3;
+  height: 36.5rem;
+  width: 27rem;
+  padding: 4px;
+  clip-path: path(
+    "M 0,68 Q 0,46 22,46 L 122,46 Q 138,46 150,34 L 172,12 Q 184,0 200,0 L 404,0 Q 432,0 432,28 L 432,556 Q 432,584 404,584 L 28,584 Q 0,584 0,556 Z"
+  );
+  position: relative;
+  font-family: math;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+}
+/* Portrait Stage */
+.portrait-box {
+  position: relative;
+  width: 260px;
+  height: 260px;
+
+  margin: 10px;
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  top: 10%;
+  left: 25%;
+}
+.white-ring {
+  position: absolute;
+  height: 19rem;
+  width: 19rem;
+  border-radius: 50%;
+  border: 6px solid #ffffff;
+  z-index: 1;
+}
+.pink-circle {
+  position: absolute;
+  height: 16.5rem;
+  width: 16.5rem;
+  border-radius: 50%;
+
+  z-index: 1;
+  border-radius: 50%;
+  background-color: #eeaef9;
+  z-index: 2;
+}
+.portrait-img {
+  position: absolute;
+  z-index: 3;
+  height: 20.5rem;
+  object-fit: contain;
+  filter: grayscale(100%) contrast(1.08);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.hero-name {
+  margin-top: auto;
+  margin-bottom: 24px;
+  display: inline-flex;
+  flex-direction: column;
+  padding-left: 10px;
+}
+
+.im-text {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 4px;
+}
+
+.full-name {
+  font-size: 2.3rem;
+  color: #ffffff;
+  text-transform: capitalize;
+  line-height: 1;
+}
+#mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 20px;
+  border-bottom: 3px dotted;
+  width: 70%;
+}
+#logo {
+  height: 9rem;
+  position: absolute;
+  right: 0;
+  bottom: 5%;
+}
+
+#portfolio {
+  grid-area: portfolio;
+  font-family: "Syne", "Space Grotesk", "Outfit", sans-serif;
+  align-items: center;
+  /* justify-content: space-around; */
+  display: inline-flex;
+  margin-left: 1rem;
+  font-size: 4.5rem;
+  text-transform: capitalize;
+  letter-spacing: 0.1em;
+  position: relative;
+}
+#portfolio::after {
+  content: "";
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 20px;
+  height: 20px;
+  border-top: 12px solid #0b0c10;
+  border-right: 12px solid #0b0c10;
+}
+.corner-mark {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  width: 20px;
+  height: 20px;
+  border-top: 2px solid #0b0c10;
+  border-right: 2px solid #0b0c10;
+}
+#card-2 .corner-mark {
+  border-top: 2px solid #ffffff;
+  border-right: 2px solid #f9f9fa;
+}
+#vid-card {
+  border-radius: 20px;
+  margin: 0px 20px;
+  grid-area: vid-card;
+  overflow: hidden;
+  object-fit: cover;
+}
+#vid-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#card-1 {
+  background-color: blueviolet;
+  grid-area: card-1;
+  border-radius: 20px;
+  width: 60%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.projectbox {
+  background-color: #addbdf;
+  color: #12141a;
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-family: sans-serif;
+  text-transform: capitalize;
+  font-size: 20px;
+}
+.awardbox {
+  height: 50%;
+  background-color: #8e6fbe;
+  color: #ffffff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-family: sans-serif;
+  text-transform: capitalize;
+  font-size: 20px;
+}
+#card-2 {
+  background-color: #585858;
+  grid-area: card-2;
+  border-radius: 20px;
+  position: relative;
+  margin: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgb(215, 222, 227);
+  text-transform: capitalize;
+  font-family: "Syne", "Space Grotesk", "Outfit", sans-serif;
+  font-weight: 400;
+}
+.ri-apple-fill {
+  font-size: 4.5rem;
+}
+#card-3 {
+  /* background-color: rgb(34, 14, 54); */
+  display: flex;
+  align-items: stretch;
+  /* width: 100%; */
+
+  border-radius: 20px;
+  grid-area: card-3;
+  position: relative;
+  margin: 10px 20px;
+}
+.box-1 {
+  background-color: #0b0c10;
+  border-radius: 20px;
+  width: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 20px;
+}
+.box-1 img {
+  height: 8rem;
+}
+.box-2 {
+    position: relative;
+    z-index: 2;
+    margin-left: -7rem;
+    background-color: #ffc86b;
+    color: #111216;
+    border-radius: 22px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 54%;
+    font-family: sans-serif;
+    text-transform: capitalize;
+    font-size: 1.3rem;
+}
+.awards{
+    font-family: "Syne", "Space Grotesk", "Outfit", sans-serif;
+     letter-spacing: 3px;
+     font-size: 1.4rem;
+}
